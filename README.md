@@ -50,34 +50,37 @@ cd Flytrap
 open ~/Applications/Flytrap.app
 ```
 
-A shield icon appears in your menu bar. **First thing:** click **Test Alarm
-(2s)** and grant camera access when macOS asks — that way the permission
-dialog never gets in the way of a real alarm.
+A shield appears in your menu bar with your **live hinge angle** next to it
+(yes, your Mac is a protractor now). Click it to open the trap panel — dark,
+neon-green, with a tiny animated MacBook that mirrors your real lid as you
+move it. **First thing:** click **poke the trap · 2s test** and grant camera
+access when macOS asks — that way the permission dialog never gets in the way
+of a real alarm.
 
 ## Using it
 
-| Menu item | What it does |
+| Button | What it does |
 |---|---|
-| **Arm** | Waits for you to close the lid (menu bar shows "close lid"), then arms itself. |
+| **Arm the Trap** | Waits for you to close the lid (menu bar shows "close lid"), then arms itself. |
 | **Arm & Lock Screen** | Same, but locks your screen first — so nobody can just click "Disarm". **Use this one in public.** |
-| **Disarm** | Stands down, silences everything, restores your volume. |
-| **Test Alarm (2s)** | A short half-volume preview + one webcam snapshot. |
+| **Disarm** / **STOP THE SIREN** | Stands down, silences everything, restores your volume. |
+| **poke the trap · 2s test** | A short half-volume preview + one webcam snapshot. |
 
 When an armed lid opens, the menu bar shows an orange countdown and Flytrap
-chirps once per second. Log in and click **Disarm** before it hits zero and
-nothing happens. Otherwise: siren, photos, log entry.
+chirps once per second. Log in and hit **DISARM — IT'S ME** before it hits
+zero and nothing happens. Otherwise: siren, photos, log entry.
 
-Settings in the menu:
+Settings in the panel:
 
-- **Trigger Threshold** (default 3°) — how far the lid must move to trip.
-- **Entry Delay** (default 10 s) — your window to disarm before the siren.
-  Set to **None** if you want instant fury.
-- **Launch at Login** — so it's always ready.
+- **Sensitivity** (default 3°) — how far the lid must move to trip.
+- **Grace period** (default 10 s) — your window to disarm before the siren.
+  Set to **off** if you want instant fury.
+- **Launch at login** — so it's always ready.
 
 Your evidence lives in `~/Library/Application Support/Flytrap/`:
 `Snapshots/` for the photos, `events.log` for a timestamped record of every
-arm, trigger, and disarm ("Open Snapshots Folder" / "Open Event Log" in the
-menu take you there).
+arm, trigger, and disarm (the **evidence** and **log** links at the bottom of
+the panel take you there).
 
 ## FAQ
 

@@ -7,7 +7,7 @@ APP="build/Flytrap.app"
 rm -rf build
 mkdir -p "$APP/Contents/MacOS"
 
-swiftc -O Sources/*.swift -o "$APP/Contents/MacOS/Flytrap"
+swiftc -O -parse-as-library Sources/*.swift -o "$APP/Contents/MacOS/Flytrap"
 cp Info.plist "$APP/Contents/Info.plist"
 codesign --force -s - "$APP"
 echo "Built $APP"
