@@ -165,12 +165,9 @@ struct FlytrapView: View {
                 bigButton("Arm & Lock Screen", icon: "lock.fill", fill: Theme.card, fg: .white) {
                     controller.beginArming(lockScreen: true)
                 }
-                Button(action: { controller.testAlarm() }) {
-                    Text("poke the trap · 2s test")
-                        .font(.system(size: 10, design: .monospaced))
-                        .foregroundColor(Theme.faint)
+                chipButton("hand.tap", "poke the trap · 2s test") {
+                    controller.testAlarm()
                 }
-                .buttonStyle(.plain)
             }
             .disabled(!controller.sensorAvailable)
         case .waitingForClose:
