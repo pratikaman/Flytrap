@@ -276,33 +276,50 @@ struct FlytrapView: View {
                     .lineLimit(1)
                 Spacer()
             }
-            HStack {
-                smallLink("photo.stack", "evidence") {
+            HStack(spacing: 6) {
+                chipButton("photo.stack", "evidence") {
                     NSWorkspace.shared.open(SnapshotCamera.snapshotsDirectory)
                 }
-                smallLink("list.bullet.rectangle", "log") {
+                chipButton("list.bullet.rectangle", "log") {
                     NSWorkspace.shared.open(EventLog.fileURL)
                 }
                 Spacer()
-                Button(action: { controller.quit() }) {
-                    Text("quit")
-                        .font(.system(size: 10, design: .monospaced))
-                        .foregroundColor(Theme.faint)
+                chipButton("power", "quit", tint: Theme.faint) {
+                    controller.quit()
                 }
-                .buttonStyle(.plain)
             }
         }
         .padding(.horizontal, 2)
     }
 
-    private func smallLink(_ icon: String, _ title: String, action: @escaping () -> Void) -> some View {
+    private func chipButton(_ icon: String, _ title: String, tint: Color = Theme.dim,
+                            action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 4) {
                 Image(systemName: icon).font(.system(size: 9))
                 Text(title).font(.system(size: 10, design: .monospaced))
             }
-            .foregroundColor(Theme.dim)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ChipStyle(tint: tint))
+    }
+}
+
+/// Small pill button that actually looks pressable: card fill, hairline
+/// stroke, brightens on hover, dims while pressed.
+private struct ChipStyle: ButtonStyle {
+    var tint: Color
+    @State private var hovering = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundColor(hovering ? .white : tint)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(RoundedRectangle(cornerRadius: 8)
+                .fill(configuration.isPressed ? Color.white.opacity(0.16)
+                      : hovering ? Color.white.opacity(0.08) : Theme.card))
+            .overlay(RoundedRectangle(cornerRadius: 8)
+                .stroke(hovering ? Color.white.opacity(0.18) : Theme.cardStroke))
+            .onHover { hovering = $0 }
     }
 }
